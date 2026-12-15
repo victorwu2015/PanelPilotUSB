@@ -1,26 +1,91 @@
-# Widget candidates / 候选组件
+# 组件功能清单 / Widget catalog
 
-Planning only. None of these widgets is enabled in the diagnostic build. The numbers are stable selection IDs.
+以下是候选功能，供选择开发范围。当前版本可运行横竖屏测试图。编号用于需求讨论，新增组件在所属类别中顺延。每个组件可以单独开关，分类不限制混合布局。
 
-| ID | Component | Data |
+## 1. 电脑信息 / PC
+
+| 编号 | 组件 | 可选显示内容 |
 | --- | --- | --- |
-| 01 | CPU | Load, clock, temperature and package power |
-| 02 | GPU | Load, temperature, VRAM and power |
-| 03 | Memory | Used, total and available RAM |
-| 04 | Storage | Free space, read/write rate and SSD temperature |
-| 05 | Network | Upload, download and optional latency |
-| 06 | Cooling | Fan and pump RPM |
-| 07 | Game performance | FPS, frame time and 1% low |
-| 08 | AI workload | GPU memory, inference rate and local job progress |
-| 09 | Clock | Local time, world clocks, date and weekday |
-| 10 | Weather | Current conditions, forecast and air quality |
-| 11 | Agenda | Next event, countdown and focus timer |
-| 12 | Media | Track, artist, artwork and progress |
-| 13 | Audio | VU meters, spectrum and mute state |
-| 14 | Artwork | Local image, slideshow or animation |
-| 15 | Diagnostics | USB status, send rate, last disconnect and uptime |
-| 16 | Alerts | Temperature, disk space and connection thresholds |
-| 17 | Smart home | Optional Home Assistant entities |
-| 18 | Custom data | Local JSON, HTTP or MQTT values |
+| 1.01 | CPU | 总负载、每核负载、温度、频率、功耗 |
+| 1.02 | GPU | 核心与热点温度、负载、频率、显存、功耗、多卡 |
+| 1.03 | 内存 | 已用、剩余、缓存、使用率 |
+| 1.04 | 存储 | 分区容量、读写速率、SSD 温度与健康状态 |
+| 1.05 | 网络 | 上下行、延迟、丢包、累计流量、Wi-Fi 信号 |
+| 1.06 | 散热 | 风扇与水泵转速、冷却液温度 |
+| 1.07 | 电源 | 电池、UPS 剩余时间、功耗来源及估算标记 |
+| 1.08 | 系统 | 运行时间、资源占用最高的进程、更新及备份状态 |
+| 1.09 | 副屏诊断 | 实际发送帧率、吞吐量、断连次数、最近异常 |
+| 1.10 | 硬件告警 | 温度、磁盘空间、断网、风扇停转 |
 
-Use text, bars, gauges or sparklines as views over shared data. Collect each metric once, refresh independently of the USB sender, and mark missing or stale readings. Keep network and account integrations opt-in.
+## 2. AI 工作站 / AI workstation
+
+| 编号 | 组件 | 可选显示内容 |
+| --- | --- | --- |
+| 2.01 | 计算资源 | 各卡显存余量、推理负载、可用时按进程统计 |
+| 2.02 | ComfyUI | 当前节点、任务进度、排队数、预计剩余时间 |
+| 2.03 | 生成预览 | 最新结果、缩略图、耗时、分辨率 |
+| 2.04 | 本地大模型 | 模型名、上下文占用、首字延迟、Token/s |
+| 2.05 | 训练与微调 | 步数、轮次、损失曲线、检查点、预计完成时间 |
+| 2.06 | AI 助手 | 待机、聆听、思考、回答、麦克风状态 |
+| 2.07 | 编程与代理任务 | Codex 等任务状态、耗时、等待确认、完成提醒 |
+| 2.08 | 服务与用量 | 推理服务在线状态、API 用量、预算提醒、错误队列 |
+
+## 3. 金融信息 / Finance
+
+| 编号 | 组件 | 可选显示内容 |
+| --- | --- | --- |
+| 3.01 | 自选行情 | 股票、ETF、指数、最新价、涨跌幅、迷你走势 |
+| 3.02 | 外汇 | CAD、USD、CNY 等自选货币对与换算 |
+| 3.03 | 数字资产 | 自选币种、交易对、24 小时变化 |
+| 3.04 | 商品与利率 | 黄金、原油、国债收益率、政策利率 |
+| 3.05 | 市场时钟 | 交易所本地时间、开收盘倒计时、休市日 |
+| 3.06 | 事件日历 | 财报、分红、经济数据与利率决议 |
+| 3.07 | 持仓概览 | 只读或手工录入、币种、盈亏比例、资产分布、金额遮罩 |
+| 3.08 | 价格提醒 | 到价、波动、交易量和数据过期提醒 |
+
+## 4. 个人信息 / Personal
+
+| 编号 | 组件 | 可选显示内容 |
+| --- | --- | --- |
+| 4.01 | 世界时钟 | 温哥华、北京等多城市时间、日期、星期、时差 |
+| 4.02 | 天气与环境 | 体感温度、降水、空气质量、日出日落 |
+| 4.03 | 日程 | 下一个会议、剩余时间、全天安排、忙闲模式 |
+| 4.04 | 待办与倒计时 | 今日重点、截止日期、纪念日、生日 |
+| 4.05 | 专注与健康 | 番茄钟、休息、饮水、步数、久坐提醒 |
+| 4.06 | 消息摘要 | 未读数、来源、勿扰状态、可选标题 |
+| 4.07 | 出行 | 通勤耗时、路况、公交到站、出发提醒 |
+| 4.08 | 个人便签 | 自定义文字、每日目标、轮播提示 |
+
+## 5. 智能家居 / Smart home
+
+| 编号 | 组件 | 可选显示内容 |
+| --- | --- | --- |
+| 5.01 | 房间环境 | 室内温湿度、CO₂、PM2.5、照度 |
+| 5.02 | 照明与场景 | 灯组状态、亮度、色温、当前场景 |
+| 5.03 | 空调与空气 | 室温、目标温度、模式、净化器和滤芯 |
+| 5.04 | 家庭能源 | 插座功率、今日用电、太阳能、储能、电费估算 |
+| 5.05 | 安防与告警 | 门窗、门锁、漏水、烟雾、离线设备 |
+| 5.06 | 家电任务 | 扫地机、洗衣机、3D 打印机的进度和剩余时间 |
+| 5.07 | 车辆与充电 | 剩余电量、续航、充电功率、预计充满时间 |
+| 5.08 | 家庭服务 | NAS、路由器、Home Assistant 实体与自动化状态 |
+
+## 6. 娱乐信息 / Entertainment
+
+| 编号 | 组件 | 可选显示内容 |
+| --- | --- | --- |
+| 6.01 | 音乐 | 专辑封面、歌曲、歌手、进度、同步歌词 |
+| 6.02 | 音频可视化 | 频谱、波形、电平、音量与静音 |
+| 6.03 | 游戏 | 当前游戏、帧率、1% Low、帧时间、游玩时长 |
+| 6.04 | 影音 | 正在播放、剧集、播放进度、剩余时间 |
+| 6.05 | 体育与电竞 | 比分、赛程、开赛倒计时、关注队伍 |
+| 6.06 | 相册与装饰 | 图片、轮播、GIF、短视频、像素动画 |
+| 6.07 | 直播与录制 | OBS 状态、码率、丢帧、录制时长 |
+| 6.08 | 内容订阅 | 游戏更新、影音资讯、RSS 标题滚动 |
+
+## 共用设计约定
+
+- 横屏按列展开，竖屏按行堆叠。狭窄时优先保留主值、单位与更新时间。
+- 数据源与组件分离。文本、图片、状态灯、进度条、仪表、折线、面积、柱状和滚动字幕可复用。JSON、HTTP、MQTT 可作为各类数据源。
+- 每项数据独立采样，共享同一指标。没有数据时显示缺失状态，断网时标明最后更新时间。
+- 行情明确币种、来源、时间和延迟。个人、金融及家庭数据默认隐藏敏感字段，联网服务由用户按需启用。首期只考虑展示，不发送交易或设备控制指令。
+- 可用性取决于硬件、驱动、接口和服务授权。上表不代表已有集成。

@@ -22,9 +22,9 @@ namespace PanelPilotUSB
             if (log != null) File.AppendAllText(log, line + Environment.NewLine, Encoding.UTF8);
         }
 
-        static void SendCard(SerialPort port, int angle, int fps)
+        static void SendCard(SerialPort port, int angle, int fps, bool portrait)
         {
-            var frame = TestCard.Render(angle);
+            var frame = TestCard.Render(angle, portrait);
             var live = D215.Live();
             PanelPort.Send(port, live);
             Thread.Sleep(100);
@@ -63,7 +63,7 @@ namespace PanelPilotUSB
                 Clock.Elapsed.TotalSeconds, frames, losses, errors));
         }
 
-        static void Run(int fps, int offset, bool probe)
+        static void Run(int fps, int offset, bool probe, bool portrait)
         {
             while (!stop && Clock.Elapsed.TotalMinutes < 15)
             {
@@ -80,7 +80,7 @@ namespace PanelPilotUSB
                         int angle = PanelPort.Identify(port);
                         Log(name + " " + D215.Model + " firmware=3.2 angle=" + angle);
                         if (probe) return;
-                        SendCard(port, (angle + offset) % 360, fps);
+                        SendCard(port, (angle + offset) % 360, fps, portrait);
                     }
                     break;
                 }
@@ -117,7 +117,7 @@ namespace PanelPilotUSB
                 Console.CancelKeyPress += (sender, e) => { e.Cancel = true; stop = true; };
                 if (args.Length > 0 && args[0] == "--help")
                 {
-                    Console.WriteLine("PanelPilotUSB [probe | 2 | 10 | 20] [--flip]");
+                    Console.WriteLine("PanelPilotUSB probe | [2 | 10 | 20] [--portrait] [--flip]");
                     return 0;
                 }
                 string mode = args.Length > 0 ? args[0] : "2";
@@ -128,15 +128,30 @@ namespace PanelPilotUSB
                     if (string.IsNullOrEmpty(mode)) mode = "2";
                 }
                 bool probe = mode == "probe";
-                if ((!probe && mode != "2" && mode != "10" && mode != "20") ||
-                    args.Length > 2 || (args.Length == 2 && (probe || args[1] != "--flip")))
+                bool portrait = false, flip = false;
+                if (interactive)
+                {
+                    Console.WriteLine("Mount [1] landscape, [2] portrait clockwise, [3] inverted, [4] portrait counterclockwise");
+                    string choice = Console.ReadLine();
+                    if (!string.IsNullOrEmpty(choice) && !Array.Exists(new[] { "1", "2", "3", "4" }, x => x == choice))
+                        throw new ArgumentException("Select 1, 2, 3 or 4.");
+                    portrait = choice == "2" || choice == "4";
+                    flip = choice == "3" || choice == "4";
+                }
+                for (int i = 1; i < args.Length; ++i)
+                {
+                    if (!probe && args[i] == "--portrait" && !portrait) portrait = true;
+                    else if (!probe && args[i] == "--flip" && !flip) flip = true;
+                    else throw new ArgumentException("See --help for supported options.");
+                }
+                if (!probe && mode != "2" && mode != "10" && mode != "20")
                     throw new ArgumentException("See --help for supported options.");
                 string folder = Path.Combine(Environment.GetFolderPath(
                     Environment.SpecialFolder.LocalApplicationData), "PanelPilotUSB");
                 Directory.CreateDirectory(folder);
                 log = Path.Combine(folder, DateTime.Now.ToString("yyyyMMdd-HHmmss-fff") + ".log");
                 Console.WriteLine("Log: " + log);
-                Run(probe ? 2 : int.Parse(mode), args.Length == 2 ? 180 : 0, probe);
+                Run(probe ? 2 : int.Parse(mode), flip ? 180 : 0, probe, portrait);
                 return errors == 0 ? 0 : 2;
             }
             catch (Exception ex)

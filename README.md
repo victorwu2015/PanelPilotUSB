@@ -4,7 +4,7 @@
 
 A Windows test utility for USB serial displays. Send a fixed color chart and measure write errors, reconnects and frame counts without a sensor service or virtual display driver.
 
-**Experimental · v0.1.0 · MIT**
+**Experimental · v0.2.0 · MIT**
 The prototype was tested on one Jungle Leopard D215 panel. The modular build includes offline tests. Other models require separate validation.
 
 | Model | Firmware | Image | USB |
@@ -20,14 +20,14 @@ Use Windows 10 or 11 with .NET Framework 4.8. Clone the repository and run the f
 .\artifacts\PanelPilotUSB.exe --help
 ```
 
-Build runs 21 offline checks. For a hardware test, close the vendor app in the system tray, connect one supported panel and run one command at a time.
+Build runs 41 offline checks. For a hardware test, close the vendor app in the system tray, connect one supported panel and run one command at a time.
 
 ```powershell
 .\artifacts\PanelPilotUSB.exe probe
 .\artifacts\PanelPilotUSB.exe 2
 ```
 
-Use 2, 10 or 20 as the target FPS. Add `--flip` to turn the image 180 degrees. Press Q to stop early. Each run lasts up to 15 minutes. Logs stay in `%LOCALAPPDATA%\PanelPilotUSB`. Exit codes are 0 for clean completion, 1 for failure and 2 for a completed run with transport errors.
+Use 2, 10 or 20 as the target FPS. For a panel mounted clockwise, use `2 --portrait`. Add `--flip` for a counterclockwise mount or use it alone with the frame rate for inverted landscape. Portrait uses a dedicated 462 × 1920 layout and has only been tested offline. Press Q to stop early. Each run lasts up to 15 minutes. Logs stay in `%LOCALAPPDATA%\PanelPilotUSB`. Exit codes are 0 for clean completion, 1 for failure and 2 for a completed run with transport errors.
 
 The panel may go blank after exit. The app sends no firmware updates or reboot commands. Reopen the vendor software to resume normal use.
 

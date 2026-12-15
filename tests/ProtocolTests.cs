@@ -50,18 +50,22 @@ class ProtocolTests
         response[2]--;
         Reject(D215.Seal(response));
 
+        foreach (bool portrait in new[] { false, true })
         foreach (int angle in new[] { 0, 90, 180, 270 })
         {
-            byte[] p = TestCard.Render(angle);
+            byte[] p = TestCard.Render(angle, portrait);
             Check(BitConverter.ToInt32(p, 0) == p.Length - 6, "length");
             int total = 0;
             for (int i = 0; i < p.Length - 2; ++i) total += p[i];
             Check((total & 65535) == BitConverter.ToUInt16(p, p.Length - 2), "checksum");
             using (var ms = new MemoryStream(p, 4, p.Length - 6))
-            using (var img = Image.FromStream(ms))
+            using (var img = new Bitmap(ms))
             {
                 bool wide = angle % 180 == 0;
                 Check(img.Width == (wide ? 1920 : 462) && img.Height == (wide ? 462 : 1920), "size");
+                img.RotateFlip((RotateFlipType)(((360 - angle) / 90 + (portrait ? 1 : 0)) % 4));
+                Color mark = img.GetPixel(portrait ? 210 : 8, portrait ? 8 : 200);
+                Check(mark.G > 170 && mark.R < 150, "mount marker");
             }
         }
         Console.WriteLine("{0} checks passed. No hardware accessed.", checks);
