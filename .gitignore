@@ -1,0 +1,13 @@
+bin/
+obj/
+artifacts/
+.vs/
+*.user
+*.log
+*.bin
+*.exe
+*.zip
+*.pcap*
+*.dmp
+*.pdb
+Thumbs.db
